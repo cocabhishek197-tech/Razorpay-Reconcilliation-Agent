@@ -1,0 +1,248 @@
+:root {
+  --bg: #f7f5f0;
+  --ink: #1a1a16;
+  --ink-soft: #6b6a63;
+  --line: #d8d5cc;
+  --accent: #1f5d3b;
+  --danger: #8a3324;
+  --surface: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15140f;
+    --ink: #ece9e0;
+    --ink-soft: #918d80;
+    --line: #322f26;
+    --accent: #6fbf95;
+    --danger: #d97a63;
+    --surface: #1b1a14;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+.mono, table, .stat-num, .dz-file {
+  font-family: ui-monospace, "SF Mono", Consolas, "Cascadia Mono", monospace;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 2.25rem 2rem 1.5rem;
+  max-width: 880px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.mark {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  font-size: 0.95rem;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.panel { margin-bottom: 1rem; }
+
+.dropzone-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 620px) {
+  .dropzone-row { grid-template-columns: 1fr; }
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px dashed var(--line);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.dropzone:hover, .dropzone.drag-over {
+  border-color: var(--accent);
+}
+
+.dropzone.filled {
+  border-style: solid;
+}
+
+.dz-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.dz-file {
+  font-size: 0.85rem;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+  padding: 0.6rem 0.9rem;
+}
+
+button.ghost:hover { border-color: var(--ink); }
+
+.error-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.ai-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  border-left: 2px solid var(--line);
+  padding-left: 0.75rem;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.summary-strip {
+  display: flex;
+  gap: 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+
+.stat { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.stat-num {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.table-section { margin-bottom: 2.25rem; }
+
+.table-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.table-head h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.count {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+thead th {
+  text-align: left;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.65rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0.6rem 0.4rem 0;
+}
+
+tbody td {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr:empty, table:has(tbody:empty) { display: none; }
+
+.tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.1rem 0.4rem;
+  white-space: nowrap;
+}
+
+.tag.missing {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.empty-row td {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-family: ui-serif, Georgia, serif;
+}

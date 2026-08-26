@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recon</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <span class="mark">RECON</span>
+  <span class="tagline">settlement reconciliation</span>
+</header>
+
+<main>
+
+  <section id="intake" class="panel">
+    <div class="dropzone-row">
+      <label class="dropzone" for="rzp-input" id="rzp-zone">
+        <span class="dz-label">Razorpay Settlements</span>
+        <span class="dz-file" id="rzp-name">Drop CSV or click to choose</span>
+        <input type="file" id="rzp-input" accept=".csv" hidden />
+      </label>
+
+      <label class="dropzone" for="bank-input" id="bank-zone">
+        <span class="dz-label">Bank Statement</span>
+        <span class="dz-file" id="bank-name">Drop CSV or click to choose</span>
+        <input type="file" id="bank-input" accept=".csv" hidden />
+      </label>
+    </div>
+
+    <div class="action-row">
+      <button id="run-btn" disabled>Run reconciliation</button>
+      <button id="sample-btn" class="ghost">try with sample data</button>
+    </div>
+
+    <p id="error-msg" class="error-msg" hidden></p>
+  </section>
+
+  <section id="results" hidden>
+
+    <div class="summary-strip">
+      <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">total</span></div>
+      <div class="stat"><span class="stat-num" id="stat-matched">0</span><span class="stat-label">matched</span></div>
+      <div class="stat"><span class="stat-num" id="stat-resolved">0</span><span class="stat-label">ai resolved</span></div>
+      <div class="stat"><span class="stat-num" id="stat-missing">0</span><span class="stat-label">missing</span></div>
+    </div>
+
+    <p id="ai-note" class="ai-note" hidden></p>
+
+    <div class="table-section">
+      <div class="table-head">
+        <h2>Matched</h2>
+        <span class="count" id="count-matched">0</span>
+      </div>
+      <table id="table-matched"><thead><tr>
+        <th>rzp id</th><th>bank ref</th><th>amount</th><th>date</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="table-section">
+      <div class="table-head">
+        <h2>Resolved by AI</h2>
+        <span class="count" id="count-resolved">0</span>
+      </div>
+      <table id="table-resolved"><thead><tr>
+        <th>rzp id</th><th>bank ref</th><th>category</th><th>reasoning</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="table-section">
+      <div class="table-head">
+        <h2>Missing</h2>
+        <span class="count" id="count-missing">0</span>
+      </div>
+      <table id="table-missing"><thead><tr>
+        <th>rzp id</th><th>category</th><th>reasoning</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="action-row">
+      <button id="export-btn" class="ghost">export csv</button>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
